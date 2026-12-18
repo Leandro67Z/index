@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>CHRONOS | Controle de Jornada</title>
+
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #131e30;
+  --panel2: #19263a;
+  --border: #29384e;
+  --gold: #d5b36a;
+  --text: #f3f5f8;
+  --muted: #93a2b7;
+  --green: #39c98a;
+  --red: #f16d75;
+  --blue: #70a9ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  padding: 24px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: #101a2a;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 12px;
+  font-size: 22px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+.brand small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.status {
+  color: var(--green);
+  font-size: 12px;
+}
+main {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 20px 50px;
+}
+.heading {
+  margin-bottom: 28px;
+}
+.heading h2 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+.heading p { color: var(--muted); margin: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.card h3 {
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+.metric-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.metric {
+  font-size: 27px;
+  font-weight: 700;
+  margin-top: 9px;
+}
+.gold { color: var(--gold); }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+input, select {
+  width: 100%;
+  padding: 13px;
+  background: #0c1728;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 15px;
+}
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary {
+  background: var(--gold);
+  color: #15191f;
+}
+.secondary {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.result {
+  background: #0c1728;
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 18px;
+  line-height: 1.8;
+}
+.result strong { color: var(--gold); }
+.notice {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 25px;
+  border-top: 1px solid var(--border);
+}
+@media(max-width:750px) {
+  .grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  header { padding: 18px; }
+  main { margin-top: 25px; }
+  .heading h2 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <h1>CHRONOS</h1>
+      <small>GESTÃO DE JORNADA</small>
+    </div>
+  </div>
+  <div class="status">● SISTEMA ONLINE</div>
+</header>
+
+<main>
+  <div class="heading">
+    <h2>Controle de Jornada</h2>
+    <p>Painel de acompanhamento e simulação de horários de trabalho.</p>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <div class="metric-label">Jornada diária padrão</div>
+      <div class="metric gold">07:20</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Intervalo padrão</div>
+      <div class="metric">01:00</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Tolerância configurada</div>
+      <div class="metric">± 05 min</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>01 — Configuração da jornada</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for="entrada">Horário de entrada</label>
+        <input type="time" id="entrada" value="13:50">
+      </div>
+      <div class="field">
+        <label for="intervalo">Intervalo (minutos)</label>
+        <input type="number" id="intervalo" value="60" min="0">
+      </div>
+      <div class="field">
+        <label for="jornada">Jornada diária (horas)</label>
+        <input type="text" id="jornada" value="07:20">
+      </div>
+      <div class="field">
+        <label for="saida">Horário de saída informado</label>
+        <input type="time" id="saida">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="calcular()">CALCULAR JORNADA</button>
+      <button class="secondary" onclick="limpar()">LIMPAR</button>
+    </div>
+    <div id="resultado" class="result" style="display:none"></div>
+  </section>
+
+  <section class="card">
+    <h3>02 — Simulação de saída</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for="entradaSim">Entrada</label>
+        <input type="time" id="entradaSim" value="13:50">
+      </div>
+      <div class="field">
+        <label for="intervaloSim">Intervalo (minutos)</label>
+        <input type="number" id="intervaloSim" value="60" min="0">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="simular()">SIMULAR SAÍDA</button>
+    </div>
+    <div id="resultadoSim" class="result" style="display:none"></div>
+  </section>
+
+  <section class="card">
+    <h3>03 — Descanso entre jornadas</h3>
+    <div class="form-grid">
+      <div class="field">
+        <label for="saidaAnterior">Saída do dia anterior</label>
+        <input type="datetime-local" id="saidaAnterior">
+      </div>
+      <div class="field">
+        <label for="entradaSeguinte">Entrada do dia seguinte</label>
+        <input type="datetime-local" id="entradaSeguinte">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="descanso()">VERIFICAR DESCANSO</button>
+    </div>
+    <div id="resultadoDescanso" class="result" style="display:none"></div>
+  </section>
+
+  <p class="notice">
+    Atenção: os cálculos são ferramentas de apoio e simulação.
+    Confirme as regras de jornada, adicionais e compensações com o RH
+    e com a legislação aplicável.
+  </p>
+</main>
+
+<footer>
+  CHRONOS • SISTEMA DE CONTROLE DE JORNADA
+</footer>
+
+<script>
+function paraMinutos(hora) {
+  if (!hora) return null;
+  const partes = hora.split(":").map(Number);
+  return partes[0] * 60 + partes[1];
+}
+
+function formatar(minutos) {
+  minutos = Math.round(minutos);
+  const sinal = minutos < 0 ? "-" : "";
+  minutos = Math.abs(minutos);
+  const h = Math.floor(minutos / 60);
+  const m = minutos % 60;
+  return sinal + String(h).padStart(2,"0") + ":" +
+         String(m).padStart(2,"0");
+}
+
+function horaComAdicionalNoturno(inicio, fim) {
+  let total = 0;
+  for (let t = inicio; t < fim; t++) {
+    const hora = ((t % 1440) + 1440) % 1440;
+    const dentroNoturno = hora >= 1320 || hora < 300;
+    total += dentroNoturno ? 60/52.5 : 1;
+  }
+  return total;
+}
+
+function calcular() {
+  const entrada = paraMinutos(document.getElementById("entrada").value);
+  const intervalo = Number(document.getElementById("intervalo").value);
+  const jornadaTexto = document.getElementById("jornada").value;
+  const saida = paraMinutos(document.getElementById("saida").value);
+  const resultado = document.getElementById("resultado");
+
+  if (entrada === null || saida === null ||
+      !Number.isFinite(intervalo) || intervalo < 0) {
+    alert("Preencha todos os horários e confira o intervalo.");
+    return;
+  }
+
+  const partes = jornadaTexto.split(":").map(Number);
+  if (partes.length !== 2 || partes.some(n => !Number.isFinite(n)) ||
+      partes[0] < 0 || partes[1] < 0 || partes[1] > 59) {
+    alert("Informe a jornada no formato HH:MM.");
+    return;
+  }
+
+  const jornada = partes[0] * 60 + partes[1];
+  let saidaAjustada = saida;
+  if (saidaAjustada <= entrada) saidaAjustada += 1440;
+
+  const trabalhado = saidaAjustada - entrada - intervalo;
+  const saldo = trabalhado - jornada;
+  const limite10 = entrada + intervalo + 600;
+  const limite10Formatado = formatar(limite10 % 1440);
+  const diferencaSaida = saidaAjustada -
+    (entrada + intervalo + jornada);
+
+  const noturno = horaComAdicionalNoturno(entrada, saidaAjustada);
+
+  let status = saldo > 0 ? "Horas excedentes" :
+               saldo < 0 ? "Jornada incompleta" : "Jornada cumprida";
+
+  resultado.style.display = "block";
+  resultado.innerHTML = `
+    <div><strong>Status:</strong> ${status}</div>
+    <div><strong>Tempo trabalhado:</strong> ${formatar(trabalhado)}</div>
+    <div><strong>Jornada prevista:</strong> ${formatar(jornada)}</div>
+    <div><strong>Saldo:</strong> <span class="${saldo >= 0 ? "green":"red"}">${formatar(saldo)}</span></div>
+    <div><strong>Saída prevista:</strong> ${formatar((entrada + intervalo + jornada) % 1440)}</div>
+    <div><strong>Saída informada:</strong> ${formatar(saidaAjustada % 1440)}</div>
+    <div><strong>Limite de 10 horas:</strong> ${limite10Formatado}</div>
+    <div><strong>Tempo noturno convertido:</strong> ${formatar(noturno)}</div>
+    <div><strong>Diferença da saída prevista:</strong> ${formatar(diferencaSaida)}</div>
+  `;
+}
+
+function simular() {
+  const entrada = paraMinutos(document.getElementById("entradaSim").value);
+  const intervalo = Number(document.getElementById("intervaloSim").value);
+  const resultado = document.getElementById("resultadoSim");
+
+  if (entrada === null || !Number.isFinite(intervalo) || intervalo < 0) {
+    alert("Confira a entrada e o intervalo.");
+    return;
+  }
+
+  const jornada = 7 * 60 + 20;
+  const saidaPrevista = entrada + intervalo + jornada;
+  const limite10 = entrada + intervalo + 600;
+
+  resultado.style.display = "block";
+  resultado.innerHTML = `
+    <div><strong>Saída prevista:</strong> ${formatar(saidaPrevista % 1440)}</div>
+    <div><strong>Limite de 10 horas trabalhadas:</strong> ${formatar(limite10 % 1440)}</div>
+    <div><strong>Horário de saída no dia seguinte:</strong>
+    ${Math.floor(saidaPrevista/1440) > 0 ? "Sim" : "Não"}</div>
+  `;
+}
+
+function descanso() {
+  const saida = document.getElementById("saidaAnterior").value;
+  const entrada = document.getElementById("entradaSeguinte").value;
+  const resultado = document.getElementById("resultadoDescanso");
+
+  if (!saida || !entrada) {
+    alert("Preencha os dois horários.");
+    return;
+  }
+
+  const diferenca = (new Date(entrada) - new Date(saida)) / 60000;
+  const minimo = 11 * 60;
+  const saldo = diferenca - minimo;
+
+  resultado.style.display = "block";
+  resultado.innerHTML = `
+    <div><strong>Descanso entre jornadas:</strong> ${formatar(diferenca)}</div>
+    <div><strong>Mínimo de referência:</strong> 11:00</div>
+    <div><strong>Resultado:</strong>
+      <span class="${saldo >= 0 ? "green":"red"}">
+        ${saldo >= 0 ? "Descanso de 11 horas atingido" : "Descanso inferior a 11 horas"}
+      </span>
+    </div>
+    <div><strong>Diferença:</strong> ${formatar(saldo)}</div>
+  `;
+}
+
+function limpar() {
+  document.getElementById("saida").value = "";
+  document.getElementById("resultado").style.display = "none";
+}
+</script>
+</body>
+</html>
